@@ -18,7 +18,7 @@ From the repository root, run the validator and test suites with Node.js (tested
 
 ```sh
 node jambatan/scripts/validate.mjs
-node --test jambatan/scripts/validate.test.mjs jambatan/app/lib/*.test.mjs
+node --test jambatan/scripts/validate.test.mjs jambatan/app/lib/*.test.mjs jambatan/app/views/review/*.test.mjs
 ```
 
 The default validation target is `jambatan/data/jambatan.json`. The validator checks the record shapes, duplicate IDs and links between records. To check another complete snapshot before replacing the current one, pass its filename to `validate.mjs`.
@@ -47,7 +47,9 @@ The default validation target is `jambatan/data/jambatan.json`. The validator ch
 
 ### Import existing Kloz material
 
-The importer reads the repository's Kloz catalogue and prints an array of candidate worksheets. Capture it in a scratch file so you can review the output.
+In the app, choose **Review** to accept, reject, or edit Kloz candidates. Use **Copy accepted JSON** and merge those records by ID into `worksheets`. Append new IDs and replace matching records. Your review choices are saved in this browser.
+
+The command-line importer reads the repository's Kloz catalogue and prints an array of candidate worksheets. Capture it in a scratch file so you can review the output.
 
 ```sh
 node jambatan/scripts/import-existing.mjs > /tmp/jambatan-candidates.json

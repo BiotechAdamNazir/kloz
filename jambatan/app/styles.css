@@ -160,6 +160,8 @@ button:disabled { opacity: .6; cursor: wait; }
   .source-facts { gap: 7px 12px; }
 }
 
-@media (max-width:360px) {
-  .primary-nav a { padding-inline: 7px; gap: 5px; }
+@media (max-width:440px) {
+  .primary-nav { flex-wrap: wrap; }
+  .primary-nav a { padding-inline: 8px; }
+  .primary-nav .icon { display: none; }
 }

@@ -3,7 +3,7 @@ import { navigate, readRoute, watchRoutes } from './router.js';
 const SNAPSHOT = new URL('../data/jambatan.json', import.meta.url);
 const main = document.getElementById('content');
 const sourceBar = document.getElementById('source-bar');
-const titles = { '/': 'Teaching overview', '/bridge': 'Syllabus bridge', '/worksheets': 'Worksheet library' };
+const titles = { '/': 'Teaching overview', '/bridge': 'Syllabus bridge', '/worksheets': 'Worksheet library', '/review': 'Review Kloz imports' };
 let snapshot;
 let renderId = 0;
 let relativeTime;
@@ -245,17 +245,17 @@ async function showRoute({ path }) {
     message(root, 'Your syllabus is unavailable', 'Jambatan reads its syllabus from jambatan/data/jambatan.json. Check that the file is available, then try again.', retry);
   } else if (path === '/') home(root, snapshot);
   else if (path === '/worksheets') worksheets(root, snapshot);
-  else if (path === '/bridge') {
-    root.append(el('p', '', 'Opening syllabus bridge…'));
+  else if (path === '/bridge' || path === '/review') {
+    root.append(el('p', '', 'Opening ' + titles[path].toLowerCase() + '…'));
     try {
-      const bridge = await import('./views/bridge/index.js');
+      const view = path === '/bridge' ? await import('./views/bridge/index.js') : await import('./views/review/index.js');
       if (id !== renderId) return;
       root.replaceChildren();
-      bridge.render(root, snapshot, ctx);
+      view.render(root, snapshot, ctx);
     } catch {
       if (id !== renderId) return;
       root.replaceChildren();
-      message(root, 'Syllabus bridge unavailable', 'This copy of Jambatan could not open the bridge view. You can still explore the worksheet library.',
+      message(root, titles[path] + ' unavailable', 'This view could not be opened. You can still explore the worksheet library.',
         action('View worksheets', '#/worksheets', 'primary-action'));
     }
   } else {
