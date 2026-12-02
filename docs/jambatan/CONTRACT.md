@@ -9,6 +9,7 @@
 | Plan a lesson | Browse by subject, level and topic. See each skill's linked worksheets. | A gap means the snapshot has zero worksheets mapped to that skill. Assessing a learner's mastery takes a separate activity. |
 | Make a new worksheet | Copy a prompt containing the selected skill and worksheet type. | Writing the exercise, reviewing it and choosing where to host it happen outside the app. |
 | Use existing material | Open a linked worksheet in its original tool. | Full integration of Meja, Language Shelf and Kloz is future work. |
+| Review Kloz imports | Accept, reject or retitle catalogue candidates and copy the accepted worksheet array. | Choices are local to the browser. Merge exported rows by ID into the snapshot to publish them. |
 | Update the map | Edit the JSON, or run the importer and merge reviewed rows into the JSON. Validate and serve or publish the new snapshot. | Source edits, browser selections and copying a prompt do not write back to the snapshot. |
 | Work offline | Reopen the cached app and snapshot after an online visit on a supported browser. | Linked worksheets and other sites have their own offline requirements. |
 
@@ -71,7 +72,7 @@ All four collections are arrays. Each record has a globally unique string `id`. 
 | Interface | Behaviour |
 | --- | --- |
 | Each view exports `render(rootEl, data, ctx) → void` | Render the supplied snapshot into the mount element `rootEl`. |
-| `ctx = { navigate(route), copyToClipboard(text) }` | The shell supplies both functions. It handles `#/`, `#/bridge` and `#/worksheets`. The Bridge invokes the clipboard function when the teacher taps **Copy prompt**. |
+| `ctx = { navigate(route), copyToClipboard(text) }` | The shell supplies both functions. It handles `#/`, `#/bridge`, `#/worksheets` and `#/review`. The Bridge invokes the clipboard function when the teacher taps **Copy prompt**. |
 | `lib/hantar.js` exports `buildHantar({ aktiviti, masa, status, answers }) → string` | `answers` is an ordered array of `{ label, value }` entries. Each entry occupies one output line. Embedded line breaks are sanitised. |
 | `lib/hantar.js` exports `renderHantarButton(rootEl, getPayload, ctx)` | Mount the copy button and obtain the current payload when the user taps it. |
 

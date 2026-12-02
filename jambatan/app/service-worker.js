@@ -1,7 +1,7 @@
 // Each deployment owns its cache, including installations on shared GitHub Pages origins.
 const app = new URL(self.registration.scope);
 const cachePrefix = 'jambatan:' + app.pathname + ':';
-const cacheName = cachePrefix + '0.1-1';
+const cacheName = cachePrefix + '0.1-2';
 const core = [
   './index.html', './styles.css', './main.js', './router.js', './icons.svg',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './bridge-illustration.webp'
@@ -9,7 +9,9 @@ const core = [
 const optional = [
   '../data/jambatan.json', '../data/sample-sheets.html',
   './views/bridge/index.js', './views/bridge/bridge.css', './views/bridge/demo.html',
-  './lib/time.js', './lib/dom.js', './lib/hantar.js'
+  './views/review/index.js', './views/review/review.css', './views/review/model.js',
+  './views/review/import-catalog.js', '../../catalog.json',
+  './lib/time.js', './lib/dom.js', './lib/hantar.js', './lib/formats.js'
 ];
 const resolve = path => new URL(path, app).href;
 const knownFiles = new Set([...core, ...optional].map(resolve));
