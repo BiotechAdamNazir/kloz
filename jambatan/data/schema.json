@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Jambatan snapshot 0.1",
+  "$comment": "The validator also checks global ID uniqueness, typed foreign keys, and that worksheet URLs resolve to HTTP(S) destinations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "subjects", "topics", "skills", "worksheets"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "updatedAt", "source", "author"],
+      "properties": {
+        "version": { "const": "0.1" },
+        "updatedAt": { "$ref": "#/$defs/timestamp" },
+        "source": { "$ref": "#/$defs/text" },
+        "author": { "$ref": "#/$defs/text" }
+      }
+    },
+    "subjects": { "type": "array", "items": { "$ref": "#/$defs/subject" } },
+    "topics": { "type": "array", "items": { "$ref": "#/$defs/topic" } },
+    "skills": { "type": "array", "items": { "$ref": "#/$defs/skill" } },
+    "worksheets": { "type": "array", "items": { "$ref": "#/$defs/worksheet" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "worksheetUrl": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "An HTTP(S) URL or a relative reference resolved against jambatan/data/jambatan.json.",
+      "pattern": "^(?!//)(?:(?:[Hh][Tt][Tt][Pp][Ss]?://)|(?!(?:[A-Za-z][A-Za-z0-9+.-]*:)))[^\\s\\\\]+$"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "curriculum", "language"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "name": { "$ref": "#/$defs/text" },
+        "curriculum": { "enum": ["KSSR", "KSSM", "IGCSE", "HOMESCHOOL"] },
+        "language": { "enum": ["BM", "EN"] }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "subjectId", "level", "title", "order"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "subjectId": { "$ref": "#/$defs/text" },
+        "level": { "$ref": "#/$defs/text" },
+        "title": { "$ref": "#/$defs/text" },
+        "order": { "type": "integer" }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "topicId", "code", "description"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "topicId": { "$ref": "#/$defs/text" },
+        "code": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" }
+      }
+    },
+    "worksheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "type", "skillIds", "url", "status", "createdAt", "author"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "title": { "$ref": "#/$defs/text" },
+        "type": { "enum": ["kloz", "comprehension", "practice", "other"] },
+        "skillIds": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+        "url": { "$ref": "#/$defs/worksheetUrl" },
+        "status": { "enum": ["draft", "ready", "used"] },
+        "createdAt": { "$ref": "#/$defs/timestamp" },
+        "author": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

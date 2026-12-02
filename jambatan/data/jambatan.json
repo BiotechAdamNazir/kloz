@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "version": "0.1",
+    "updatedAt": "2026-12-02T03:00:00Z",
+    "source": "Jambatan teaching samples and the Kloz catalogue (catalog.json). Skill codes are local planning labels.",
+    "author": "Codex"
+  },
+  "subjects": [
+    {
+      "id": "bm-kssr",
+      "name": "Bahasa Melayu",
+      "curriculum": "KSSR",
+      "language": "BM"
+    },
+    {
+      "id": "english-kssm",
+      "name": "English",
+      "curriculum": "KSSM",
+      "language": "EN"
+    },
+    {
+      "id": "maths-igcse",
+      "name": "Mathematics",
+      "curriculum": "IGCSE",
+      "language": "EN"
+    }
+  ],
+  "topics": [
+    {
+      "id": "bm-cerita",
+      "subjectId": "bm-kssr",
+      "level": "Std 4",
+      "title": "Urutan dalam cerita",
+      "order": 1
+    },
+    {
+      "id": "bm-petikan",
+      "subjectId": "bm-kssr",
+      "level": "Std 4",
+      "title": "Memahami petikan naratif",
+      "order": 2
+    },
+    {
+      "id": "bm-bahasa",
+      "subjectId": "bm-kssr",
+      "level": "Std 6",
+      "title": "Pilihan kata dan ungkapan",
+      "order": 1
+    },
+    {
+      "id": "bm-laporan",
+      "subjectId": "bm-kssr",
+      "level": "Std 6",
+      "title": "Laporan aktiviti sekolah",
+      "order": 2
+    },
+    {
+      "id": "en-notices",
+      "subjectId": "english-kssm",
+      "level": "Form 1",
+      "title": "Reading everyday notices",
+      "order": 1
+    },
+    {
+      "id": "en-routines",
+      "subjectId": "english-kssm",
+      "level": "Form 1",
+      "title": "Describing routines",
+      "order": 2
+    },
+    {
+      "id": "en-views",
+      "subjectId": "english-kssm",
+      "level": "Form 2",
+      "title": "Supporting a point of view",
+      "order": 1
+    },
+    {
+      "id": "en-email",
+      "subjectId": "english-kssm",
+      "level": "Form 2",
+      "title": "Writing a purposeful email",
+      "order": 2
+    },
+    {
+      "id": "ma-ratio",
+      "subjectId": "maths-igcse",
+      "level": "Year 10",
+      "title": "Ratio and proportion",
+      "order": 1
+    },
+    {
+      "id": "ma-equations",
+      "subjectId": "maths-igcse",
+      "level": "Year 10",
+      "title": "Linear equations",
+      "order": 2
+    },
+    {
+      "id": "ma-geometry",
+      "subjectId": "maths-igcse",
+      "level": "Year 11",
+      "title": "Similarity and scale",
+      "order": 1
+    },
+    {
+      "id": "ma-statistics",
+      "subjectId": "maths-igcse",
+      "level": "Year 11",
+      "title": "Interpreting distributions",
+      "order": 2
+    }
+  ],
+  "skills": [
+    {
+      "id": "bm-urutan",
+      "topicId": "bm-cerita",
+      "code": "BM-CER-01",
+      "description": "Gunakan penanda waktu untuk menyusun peristiwa dalam cerita."
+    },
+    {
+      "id": "bm-dialog",
+      "topicId": "bm-cerita",
+      "code": "BM-CER-02",
+      "description": "Tulis dialog ringkas dengan tanda baca yang sesuai."
+    },
+    {
+      "id": "bm-maklumat",
+      "topicId": "bm-petikan",
+      "code": "BM-BAC-01",
+      "description": "Cari dua maklumat tersurat dalam petikan."
+    },
+    {
+      "id": "bm-sebab",
+      "topicId": "bm-petikan",
+      "code": "BM-BAC-02",
+      "description": "Jelaskan sebab sesuatu tindakan berdasarkan petunjuk dalam cerita."
+    },
+    {
+      "id": "bm-simpulan",
+      "topicId": "bm-bahasa",
+      "code": "BM-KAT-01",
+      "description": "Tafsirkan maksud peribahasa berdasarkan konteks."
+    },
+    {
+      "id": "bm-sinonim",
+      "topicId": "bm-bahasa",
+      "code": "BM-KAT-02",
+      "description": "Gantikan perkataan dengan sinonim yang sesuai mengikut konteks."
+    },
+    {
+      "id": "bm-fakta",
+      "topicId": "bm-laporan",
+      "code": "BM-LAP-01",
+      "description": "Pilih fakta penting daripada catatan aktiviti."
+    },
+    {
+      "id": "bm-perenggan",
+      "topicId": "bm-laporan",
+      "code": "BM-LAP-02",
+      "description": "Kembangkan fakta menjadi perenggan laporan dengan laras formal."
+    },
+    {
+      "id": "bm-sunting",
+      "topicId": "bm-laporan",
+      "code": "BM-LAP-03",
+      "description": "Sunting ayat laporan untuk membetulkan ejaan dan tanda baca."
+    },
+    {
+      "id": "en-detail",
+      "topicId": "en-notices",
+      "code": "EN-NOT-01",
+      "description": "Locate dates, times and places in a short public notice."
+    },
+    {
+      "id": "en-purpose",
+      "topicId": "en-notices",
+      "code": "EN-NOT-02",
+      "description": "Identify who a notice addresses and what it asks them to do."
+    },
+    {
+      "id": "en-present",
+      "topicId": "en-routines",
+      "code": "EN-VER-01",
+      "description": "Use the present simple to describe regular activities."
+    },
+    {
+      "id": "en-frequency",
+      "topicId": "en-routines",
+      "code": "EN-VER-02",
+      "description": "Position adverbs of frequency in a sentence."
+    },
+    {
+      "id": "en-questions",
+      "topicId": "en-routines",
+      "code": "EN-VER-03",
+      "description": "Ask and answer questions about another person’s weekly routine."
+    },
+    {
+      "id": "en-claim",
+      "topicId": "en-views",
+      "code": "EN-ARG-01",
+      "description": "Identify a writer’s claim and a reason that supports it."
+    },
+    {
+      "id": "en-evidence",
+      "topicId": "en-views",
+      "code": "EN-ARG-02",
+      "description": "Compare the strength of two pieces of evidence."
+    },
+    {
+      "id": "en-counterclaim",
+      "topicId": "en-views",
+      "code": "EN-ARG-03",
+      "description": "Acknowledge an opposing view in a short response."
+    },
+    {
+      "id": "en-request",
+      "topicId": "en-email",
+      "code": "EN-MSG-01",
+      "description": "Write a polite request with a clear purpose and relevant details."
+    },
+    {
+      "id": "en-tone",
+      "topicId": "en-email",
+      "code": "EN-MSG-02",
+      "description": "Choose an opening and closing suited to the reader."
+    },
+    {
+      "id": "ma-share",
+      "topicId": "ma-ratio",
+      "code": "MA-RAT-01",
+      "description": "Divide a quantity in a given ratio and verify the total."
+    },
+    {
+      "id": "ma-rate",
+      "topicId": "ma-ratio",
+      "code": "MA-RAT-02",
+      "description": "Use unit rates to compare prices in different pack sizes."
+    },
+    {
+      "id": "ma-inverse",
+      "topicId": "ma-ratio",
+      "code": "MA-RAT-03",
+      "description": "Solve a simple inverse proportion problem."
+    },
+    {
+      "id": "ma-linear",
+      "topicId": "ma-equations",
+      "code": "MA-ALG-01",
+      "description": "Solve a linear equation and check the solution by substitution."
+    },
+    {
+      "id": "ma-model",
+      "topicId": "ma-equations",
+      "code": "MA-ALG-02",
+      "description": "Represent a word problem with a linear equation."
+    },
+    {
+      "id": "ma-length",
+      "topicId": "ma-geometry",
+      "code": "MA-GEO-01",
+      "description": "Find corresponding lengths in similar figures."
+    },
+    {
+      "id": "ma-area",
+      "topicId": "ma-geometry",
+      "code": "MA-GEO-02",
+      "description": "Use the square of a linear scale factor to calculate area."
+    },
+    {
+      "id": "ma-median",
+      "topicId": "ma-statistics",
+      "code": "MA-STA-01",
+      "description": "Find the median and range of a small data set."
+    },
+    {
+      "id": "ma-compare",
+      "topicId": "ma-statistics",
+      "code": "MA-STA-02",
+      "description": "Compare distributions in context using an average and a measure of spread."
+    },
+    {
+      "id": "ma-outlier",
+      "topicId": "ma-statistics",
+      "code": "MA-STA-03",
+      "description": "Explain how an outlier affects the mean and the median."
+    }
+  ],
+  "worksheets": [
+    {
+      "id": "kloz-bm-cerita-hari-sukan",
+      "title": "Hari Sukan Sekolah",
+      "type": "kloz",
+      "skillIds": [
+        "bm-urutan"
+      ],
+      "url": "../../#w=bm-cerita-hari-sukan",
+      "status": "draft",
+      "createdAt": "2026-11-11T00:00:00Z",
+      "author": "Claude"
+    },
+    {
+      "id": "kloz-bm-cerita-kebersihan-diri-t4",
+      "title": "Aina Belajar Menjaga Kebersihan",
+      "type": "kloz",
+      "skillIds": [
+        "bm-urutan",
+        "bm-maklumat",
+        "bm-sebab"
+      ],
+      "url": "../../#w=bm-cerita-kebersihan-diri-t4",
+      "status": "ready",
+      "createdAt": "2026-11-25T00:00:00Z",
+      "author": "Claude"
+    },
+    {
+      "id": "kloz-bm-cerita-menjaga-kesihatan-t4",
+      "title": "Amir Menjaga Kesihatan",
+      "type": "kloz",
+      "skillIds": [
+        "bm-sebab",
+        "bm-sinonim",
+        "bm-simpulan"
+      ],
+      "url": "../../#w=bm-cerita-menjaga-kesihatan-t4",
+      "status": "ready",
+      "createdAt": "2026-11-25T00:00:00Z",
+      "author": "Claude"
+    },
+    {
+      "id": "bm-gotong-royong",
+      "title": "Catatan gotong-royong",
+      "type": "practice",
+      "skillIds": [
+        "bm-fakta",
+        "bm-perenggan"
+      ],
+      "url": "../data/sample-sheets.html#bm-gotong-royong",
+      "status": "ready",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "en-bus-notice",
+      "title": "A change of bus stop",
+      "type": "comprehension",
+      "skillIds": [
+        "en-detail",
+        "en-purpose"
+      ],
+      "url": "../data/sample-sheets.html#en-bus-notice",
+      "status": "ready",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "en-club-routines",
+      "title": "At the gardening club",
+      "type": "practice",
+      "skillIds": [
+        "en-present",
+        "en-frequency"
+      ],
+      "url": "../data/sample-sheets.html#en-club-routines",
+      "status": "ready",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "en-library-hours",
+      "title": "A longer library lunch",
+      "type": "comprehension",
+      "skillIds": [
+        "en-claim",
+        "en-evidence"
+      ],
+      "url": "../data/sample-sheets.html#en-library-hours",
+      "status": "draft",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "en-court-booking",
+      "title": "Booking the badminton court",
+      "type": "practice",
+      "skillIds": [
+        "en-request",
+        "en-tone"
+      ],
+      "url": "../data/sample-sheets.html#en-court-booking",
+      "status": "ready",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "ma-fruit-stall",
+      "title": "Sharing a fruit order",
+      "type": "practice",
+      "skillIds": [
+        "ma-share",
+        "ma-rate"
+      ],
+      "url": "../data/sample-sheets.html#ma-fruit-stall",
+      "status": "ready",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "ma-taxi-fare",
+      "title": "The taxi fare equation",
+      "type": "practice",
+      "skillIds": [
+        "ma-model",
+        "ma-linear"
+      ],
+      "url": "../data/sample-sheets.html#ma-taxi-fare",
+      "status": "ready",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "ma-courtyard",
+      "title": "A courtyard to scale",
+      "type": "practice",
+      "skillIds": [
+        "ma-length",
+        "ma-area"
+      ],
+      "url": "../data/sample-sheets.html#ma-courtyard",
+      "status": "draft",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    },
+    {
+      "id": "ma-journey",
+      "title": "Two routes to school",
+      "type": "practice",
+      "skillIds": [
+        "ma-median",
+        "ma-compare"
+      ],
+      "url": "../data/sample-sheets.html#ma-journey",
+      "status": "ready",
+      "createdAt": "2026-12-02T03:00:00Z",
+      "author": "Codex"
+    }
+  ]
+}
