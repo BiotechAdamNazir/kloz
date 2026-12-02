@@ -57,8 +57,14 @@ Compare candidate IDs and links with the existing `worksheets` array. Review the
 
 ## Install on Android
 
-1. Open the deployed `jambatan/app/` URL in Chrome on Android over HTTPS. The loopback URL above is for the computer running the local server.
-2. Let Home load, open Bridge, and check the source and last-updated time. In Chrome's **⋮** menu, choose **Install app**, or **Add to Home screen** and then **Install**, depending on your Chrome version.
-3. Launch Jambatan from its icon. After the first online load, switch on airplane mode and reopen the app. Navigate to Bridge and confirm that the saved snapshot still lists the same topic and skills. Linked worksheets may need their own internet connection.
+1. On your Android phone, open the published app in Chrome while online. [Open Jambatan on GitHub Pages](https://biotechadamnazir.github.io/kloz/jambatan/app/)
+2. Wait for the subject cards to appear, then open **Bridge** and check the source and update time. Open Chrome's **⋮** menu and choose **Add to home screen → Install**. Some versions show **Install app** directly.
+3. Launch **Jambatan** from its icon. To check offline access, turn on airplane mode and reopen Bridge. The saved snapshot should still list your topics and skills. Worksheets hosted on other sites may need an internet connection.
+
+## Publish updates on GitHub Pages
+
+This repository publishes the root of `main` using GitHub Pages' **Deploy from a branch** setting. When changes reach `main`, the existing Pages build publishes Kloz and Jambatan together. Check **Actions → pages build and deployment** for the deployment result.
+
+The installation URL ends in `/kloz/jambatan/app/`. Keep `jambatan/app/` and `jambatan/data/` side by side in the published tree so that `../data/jambatan.json` loads under the repository's `/kloz/` prefix. To verify a release, open the app online, reload it, then follow the source link in the footer and compare the snapshot version and update time. [Published snapshot](https://biotechadamnazir.github.io/kloz/jambatan/data/jambatan.json)
 
 The source bar dates the snapshot being displayed. To pick up a newly published revision, open the app online and reload. The contract covers data ownership, formats and retirement. The architecture guide maps existing tools and the migration sequence. [Contract](CONTRACT.md) · [Architecture guide](ARCHITECTURE.md)
