@@ -7,6 +7,10 @@ Live: https://biotechadamnazir.github.io/kloz/ · English sets: https://biotecha
 **https://biotechadamnazir.github.io/kloz/rak/** lists every Kloz (level, language, draft or checked, on GitHub or not), opens any of them in one tap, and writes the request for a new one and opens Claude with it.
 It reads `catalog.json` each time it opens. Hosted Studio with every essay: `…/kloz/studio/kloz-studio.html#e=<essay id>`.
 
+## Jambatan on Android
+
+Open Jambatan in Chrome on your phone and wait for the subjects to appear. Tap **⋮ → Add to home screen → Install** (or **Install app**), then open Jambatan from its icon. [Open Jambatan](https://biotechadamnazir.github.io/kloz/jambatan/app/) · [Install and check offline access](docs/jambatan/README.md#install-on-android)
+
 ## Add a Kloz (one command)
 
 ```
