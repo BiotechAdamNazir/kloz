@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Syllabus bridge · Jambatan</title>
+  <link rel="stylesheet" href="./bridge.css" data-jambatan-bridge>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { background: #000; color: #edeae4; font: 1rem/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 75rem; padding: 1rem clamp(1rem, 4vw, 2.2rem); }
+    body > header { padding-block: .35rem 1.35rem; margin-bottom: 1.5rem; border-bottom: 1px solid #37342f; font-size: 1.2rem; font-weight: 700; }
+    footer { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; border-top: 1px solid #37342f; padding-block: 1rem; color: #b2afa9; font-size: .84rem; }
+    #load-status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <header>Jambatan</header>
+  <p id="load-status" role="status">Loading the syllabus…</p>
+  <main id="bridge"></main>
+  <footer aria-label="Snapshot information">
+    <span>Source · <span id="source">Unavailable</span></span>
+    <span>Updated · <time id="updated">Unavailable</time></span>
+    <span>Version · <span id="version">Unavailable</span></span>
+  </footer>
+  <script type="module">
+    import { render } from './index.js';
+    import { relativeTime } from '../../lib/time.js';
+
+    const loadStatus = document.querySelector('#load-status');
+    try {
+      const response = await fetch('../../../data/jambatan.json');
+      if (!response.ok) throw new Error('Snapshot unavailable');
+      const data = await response.json();
+      const updated = document.querySelector('#updated');
+      updated.dateTime = data.meta.updatedAt;
+      updated.title = data.meta.updatedAt;
+      updated.textContent = relativeTime(data.meta.updatedAt, 'en');
+      document.querySelector('#source').textContent = data.meta.source;
+      document.querySelector('#version').textContent = data.meta.version;
+      render(document.querySelector('#bridge'), data, {
+        navigate(route) { location.assign('../../index.html#' + route.replace(/^#/, '')); },
+        copyToClipboard(text) { return navigator.clipboard.writeText(text); },
+      });
+      loadStatus.textContent = '';
+    } catch {
+      loadStatus.textContent = 'Could not load the syllabus snapshot. Serve the repository over HTTP and reload this page.';
+    }
+  </script>
+</body>
+</html>
