@@ -365,8 +365,33 @@ $("#bShow").addEventListener("click",()=>{st.shown=!st.shown;$("#bShow").textCon
 $("#bCheck").textContent=ui.check;$("#bRetry").textContent=ui.retry;$("#bShow").textContent=ui.show;
 refresh();
 }
+/* #s=<essay id>~<mode>~<classes>~<lessons>~<count>~<seed>~<in>~<out>~<flags>~<decoys>: a short link for the gaps the teacher picked.
+   It loads the hosted Studio (same site) in a hidden frame, applies the picks and builds the sheet exactly as the Studio does.
+   Short links avoid the long coded #k= links that Chrome flagged as dangerous (5 Dec 2026). */
+function klozShort(spec){
+  var f=spec.split("~"),id=f[0];
+  if(!/^[a-z0-9-]{1,80}$/.test(id)){klozStart(null);return}
+  var L=function(x){return x?x.split("."):[]};
+  var w={mode:({c:"check",k:"key",n:"none"})[f[1]]||"check",pref:L(f[2]),lens:L(f[3]),count:+f[4]||20,seed:+f[5]||1,fin:L(f[6]),fout:L(f[7]),wb:(f[8]||"10")[0]!=="0",lab:(f[8]||"10")[1]==="1",decoys:f[9]};
+  var app=document.getElementById("app");if(app)app.innerHTML='<p class="foot" style="padding:40px 0">Memuatkan lembaran…</p>';
+  var fr=document.createElement("iframe");fr.style.cssText="position:absolute;width:1px;height:1px;opacity:0;border:0;left:-9999px";fr.setAttribute("aria-hidden","true");fr.tabIndex=-1;
+  var done=false,fail=function(){if(done)return;done=true;fr.remove();klozStart(null)};
+  var t=setTimeout(fail,20000);
+  fr.onload=function(){var n=0;(function poll(){try{var K=fr.contentWindow.__kloz;
+      if(!K){if(++n<100)return setTimeout(poll,100);return fail()}
+      var cur=K.student("check");if(!cur||!fr.contentWindow.document.querySelector('#essays .essay-btn[aria-pressed="true"]')){}
+      var S=K.S;S.pref=new Set(w.pref);S.lens=new Set(w.lens);S.count=w.count;S.seed=w.seed;S.fin=new Set(w.fin);S.fout=new Set(w.fout);S.wb=w.wb;S.lab=w.lab;
+      if(w.decoys!==undefined&&w.decoys!=="")S.decoys=w.decoys;
+      K.update();var d=K.student(w.mode);
+      if(!d||!d.A||!d.A.length)return fail();
+      d.leg=true;done=true;clearTimeout(t);fr.remove();klozStart({id:"s:"+spec,d:JSON.parse(JSON.stringify(d))});
+    }catch(e){fail()}})()};
+  fr.src="studio/kloz-studio.html#e="+id;document.body.appendChild(fr);
+}
 /* #w=<id> loads w/<id>.json from this site, so a fixed worksheet reaches every link already sent */
-(function(){var m=(location.hash||"").match(/[#&]w=([a-z0-9-]{1,80})/);
+(function(){var sm=(location.hash||"").match(/[#&]s=([^&]{3,600})/);
+if(sm){klozShort(decodeURIComponent(sm[1]));return}
+var m=(location.hash||"").match(/[#&]w=([a-z0-9-]{1,80})/);
 if(!m){klozStart(null);return}
 fetch("w/"+m[1]+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
 .then(function(d){klozStart({id:m[1],d:d})},function(){klozStart(null)})})();
