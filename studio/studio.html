@@ -74,6 +74,8 @@ label.tog input{accent-color:var(--accent);width:16px;height:16px}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--accent);color:var(--sheet)}
 .btn.ghost{border-color:var(--line);color:var(--muted)}
+a.btn{text-decoration:none;display:inline-block}
+.outcard.gh{border-color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:default}
 .note{font-size:.8rem;color:var(--muted);margin:0;line-height:1.45}
 .field{width:100%;border:1px solid var(--line);border-radius:9px;background:transparent;padding:6px 10px}
@@ -167,6 +169,13 @@ details.fold>div{display:grid;gap:8px;margin-top:8px}
       </div>
       <div class="out">
         <div class="group"><h2>Hantar & cetak</h2></div>
+        <div class="outcard gh">
+          <h3>Pautan GitHub (tetap) <span>tiada akaun Claude diperlukan</span></h3>
+          <p class="note">Pautan tetap untuk karangan ini di laman GitHub anda. Jika anda baiki karangan dan simpan semula ke GitHub, pautan yang sudah dihantar turut dikemas kini. Ia guna ruang lalai (fokus pelajaran), bukan pilihan ruang anda di atas. Untuk pilihan anda sendiri, guna "Pautan murid" di bawah.</p>
+          <input class="field" id="ghLink" readonly aria-label="Pautan GitHub murid">
+          <p class="note" id="ghState"></p>
+          <div class="row"><button class="btn primary" id="bGhMsg" type="button">Salin mesej WhatsApp</button><button class="btn" id="bGhCopy" type="button">Salin pautan</button><a class="btn ghost" id="bGhOpen" href="#" target="_blank" rel="noopener">Buka</a><button class="btn ghost" id="bGhKey" type="button">Salin pautan skema (guru)</button></div>
+        </div>
         <div class="outcard">
           <h3>Pautan murid <span>WhatsApp · Windows · Mac · Android · iPad</span></h3>
           <div class="seg" id="mode" role="group" aria-label="Jenis semakan">
@@ -564,11 +573,23 @@ function bind(){
     btn.disabled=false;btn.textContent=t};
   $("#bDocxS").onclick=e=>dx("student",e.currentTarget);$("#bDocxK").onclick=e=>dx("key",e.currentTarget);
 }
+/* ---------- fixed GitHub link (#w=<essay id>): the hosted sheet add.py made for this essay ---------- */
+function ghUrl(sfx){return DEFAULT_BASE+"#w="+E.id+(sfx||"")}
+function ghUpdate(){if(!E||!$("#ghLink"))return;const u=ghUrl();$("#ghLink").value=u;$("#bGhOpen").href=u;
+  const st=$("#ghState");st.textContent="Pastikan Kloz ini sudah disimpan ke GitHub (add.py + push). Buka sekali untuk semak sebelum hantar.";
+  if(location.hostname.endsWith("github.io")){fetch(DEFAULT_BASE+"w/"+E.id+".json",{cache:"no-store"}).then(r=>{st.textContent=r.ok?"✓ Ada di GitHub. Sedia untuk dihantar.":"✗ Belum ada di GitHub. Simpan dahulu (add.py + push)."}).catch(()=>{})}}
+(function(){const _u=update;update=function(){_u.apply(this,arguments);ghUpdate()};
+  const on=(id,f)=>{const el=document.getElementById(id);if(el)el.onclick=f};
+  on("bGhCopy",()=>copyText(ghUrl(),"Pautan GitHub disalin"));
+  on("bGhKey",()=>copyText(ghUrl("-skema"),"Pautan skema disalin (untuk guru)"));
+  on("bGhMsg",()=>copyText(`*Kloz Karangan: ${E.title}*\n\nAssalamualaikum dan salam sejahtera. Sila buka pautan ini dan isi tempat kosong. Tekan *Semak jawapan* apabila selesai.\n\n${ghUrl()}\n\nJawapan anda disimpan pada peranti ini. Selepas menyemak, tekan *Hantar kepada guru* dan hantar keputusan anda kepada saya di WhatsApp. Terima kasih!`,"Mesej WhatsApp disalin"));
+})();
 /* #e=<essay id> opens the Studio on that essay (used by the Rak teacher page) */
 {const hm=(location.hash||"").match(/[#&]e=([a-z0-9-]{1,80})/);if(hm){const hi=DATA.essays.findIndex(e=>e.id===hm[1]);if(hi>=0)S.ei=hi}}
 buildModel();S.decoys=(E.umpan||[]).join(", ");$("#decoys").value=S.decoys;
 renderEssays();renderChips();bind();update();
 window.__kloz={student,linkFor,printHTML,makeDocx,studentFile,S,update};
 })();
+
 </script>
 
