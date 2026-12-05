@@ -1,6 +1,6 @@
 {
  "about": "Every Kloz Adam has, in one list. The teacher page (rak/) reads this file each time it opens. Entries with kind 'studio' are refreshed from essays/ by add.py; the rest (Google Docs, English sets, items not yet in this repo) are written by hand. No student names: this repo is public.",
- "updated": "2026-12-01",
+ "updated": "2026-12-05",
  "review": "2026-12-11",
  "stale_after_days": 14,
  "levels": [
@@ -588,6 +588,50 @@
     "key": "https://biotechadamnazir.github.io/kloz/#w=bm-cerita-mi-pedas-t1-skema"
    },
    "note": "Tayang (projector) version: tayang/bm-cerita-mi-pedas-t1.html"
+  },
+  {
+   "id": "bm-igcse-hibrid-aiman-bersukan",
+   "kind": "studio",
+   "made": "2026-12-05",
+   "log": [],
+   "home": "github",
+   "title": "Aiman Suka Bersukan (hibrid)",
+   "lang": "bm",
+   "level": "igcse",
+   "jenis": "cerita",
+   "status": "draf",
+   "source": "Karangan asal Claude (5 Dis 2026), format hibrid: baris BM + terjemahan Inggeris; belum disemak cikgu",
+   "words": 116,
+   "gaps": 10,
+   "links": {
+    "studio": "https://biotechadamnazir.github.io/kloz/studio/kloz-studio.html#e=bm-igcse-hibrid-aiman-bersukan",
+    "student": "https://biotechadamnazir.github.io/kloz/#w=bm-igcse-hibrid-aiman-bersukan",
+    "key": "https://biotechadamnazir.github.io/kloz/#w=bm-igcse-hibrid-aiman-bersukan-skema",
+    "artifact": "https://claude.ai/artifact/F9N1bxLuJJDokfwEpopKxW"
+   },
+   "note": "Hybrid: each BM line has its English translation underneath."
+  },
+  {
+   "id": "bm-igcse-hibrid-hujung-minggu-pantai",
+   "kind": "studio",
+   "made": "2026-12-05",
+   "log": [],
+   "home": "github",
+   "title": "Hujung Minggu di Pantai (hibrid)",
+   "lang": "bm",
+   "level": "igcse",
+   "jenis": "cerita-pengalaman",
+   "status": "draf",
+   "source": "Karangan asal Claude (5 Dis 2026), format hibrid: baris BM + terjemahan Inggeris; belum disemak cikgu",
+   "words": 135,
+   "gaps": 10,
+   "links": {
+    "studio": "https://biotechadamnazir.github.io/kloz/studio/kloz-studio.html#e=bm-igcse-hibrid-hujung-minggu-pantai",
+    "student": "https://biotechadamnazir.github.io/kloz/#w=bm-igcse-hibrid-hujung-minggu-pantai",
+    "key": "https://biotechadamnazir.github.io/kloz/#w=bm-igcse-hibrid-hujung-minggu-pantai-skema",
+    "artifact": "https://claude.ai/artifact/PWZHgXNn95P1nMavuG9NgP"
+   },
+   "note": "Hybrid: each BM line has its English translation underneath."
   }
  ]
 }

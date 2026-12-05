@@ -764,6 +764,78 @@
    "lab": false,
    "leg": true,
    "note": "Default sheet: lesson gaps. With Tunjuk jawapan."
+  },
+  {
+   "id": "bm-igcse-hibrid-aiman-bersukan",
+   "essay": "bm-igcse-hibrid-aiman-bersukan",
+   "pref": [],
+   "lens": [
+    "pw",
+    "pb",
+    "kt",
+    "tb"
+   ],
+   "count": 10,
+   "seed": 1,
+   "mode": "check",
+   "wb": true,
+   "lab": false,
+   "leg": true,
+   "note": "Default sheet: lesson gaps."
+  },
+  {
+   "id": "bm-igcse-hibrid-aiman-bersukan-skema",
+   "essay": "bm-igcse-hibrid-aiman-bersukan",
+   "pref": [],
+   "lens": [
+    "pw",
+    "pb",
+    "kt",
+    "tb"
+   ],
+   "count": 10,
+   "seed": 1,
+   "mode": "key",
+   "wb": true,
+   "lab": false,
+   "leg": true,
+   "note": "Default sheet: lesson gaps. With Tunjuk jawapan."
+  },
+  {
+   "id": "bm-igcse-hibrid-hujung-minggu-pantai",
+   "essay": "bm-igcse-hibrid-hujung-minggu-pantai",
+   "pref": [],
+   "lens": [
+    "pw",
+    "pb",
+    "kt",
+    "tb"
+   ],
+   "count": 10,
+   "seed": 1,
+   "mode": "check",
+   "wb": true,
+   "lab": false,
+   "leg": true,
+   "note": "Default sheet: lesson gaps."
+  },
+  {
+   "id": "bm-igcse-hibrid-hujung-minggu-pantai-skema",
+   "essay": "bm-igcse-hibrid-hujung-minggu-pantai",
+   "pref": [],
+   "lens": [
+    "pw",
+    "pb",
+    "kt",
+    "tb"
+   ],
+   "count": 10,
+   "seed": 1,
+   "mode": "key",
+   "wb": true,
+   "lab": false,
+   "leg": true,
+   "note": "Default sheet: lesson gaps. With Tunjuk jawapan."
   }
  ]
 }
